@@ -80,6 +80,24 @@ sourcing the substrate supplier at 5.85 weeks. That figure was 0.45 times a fixe
 The mitigation queue is the point. A red-week count tells you how bad it is; the
 ranked queue tells you which supplier to fix first instead of guessing.
 
+### When the second source is still under construction
+
+In its October 26 earnings call, Amkor put completion of its first Arizona
+packaging facility at the end of 2027. A December 2026 buyer with a six-month
+planning horizon could not use that building as a ready alternate. The update
+provides no product-specific H100 qualification date. [Amkor's Q3 call](https://ir.amkor.com/static-files/70fef79b-6e7c-4f65-91d1-2ee19e575e3c)
+
+Try the same 1,000 shocks with a second source that cannot ship inside the
+26-week horizon. Everything else stays at the baseline setting. Four weeks of
+finished stock now ranks first, saving 3.8 expected red weeks. Redesign saves
+2.9. Qualifying a new supplier saves zero inside the window. A buyer with a
+qualified existing line should use its own lead time.
+
+```bash
+python -m facility_war run --scenario scenarios/taiwan_substrate_no_ready_alternate.yaml --run-id no-ready-alternate --out runs/no-ready-alternate
+python -m facility_war show --run runs/no-ready-alternate/run.json
+```
+
 ## live demo
 
 `streamlit_app.py` wraps the same result the `show` verb prints: the ranked bom

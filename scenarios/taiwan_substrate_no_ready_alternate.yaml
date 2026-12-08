@@ -1,0 +1,29 @@
+scenario_id: taiwan_substrate_no_ready_alternate
+name: taiwan substrate pause with no qualified alternate during the horizon
+trigger: substrate and advanced package exports from taiwan stop for 90 days
+horizon_weeks: 26
+duration_weeks_distribution:
+  type: triangular
+  low: 6
+  mode: 13
+  high: 26
+affected_geographies:
+  - geo_taiwan
+affected_components:
+  - cmp_advanced_package
+severity_distribution:
+  type: triangular
+  low: 0.6
+  mode: 0.92
+  high: 1.0
+substitution_severity_threshold: 0.3
+mitigation_assumptions:
+  # 26 means no new second source can ship inside the 26-week test.
+  # It does not estimate a plant's actual qualification date.
+  dual_source_qualification_weeks: 26
+  buffer_weeks: 4
+  redesign_lead_weeks: 12
+  post_mitigation_risk: 0.2
+references:
+  - "Paired scenario: scenarios/taiwan_substrate_90d.yaml; all shock and stock inputs held fixed."
+  - "Amkor Q3 2026 call, October 26: Arizona phase 1 construction expected to finish by end-2027. Illustrates an unavailable candidate, without identifying a qualified H100 line. https://ir.amkor.com/static-files/70fef79b-6e7c-4f65-91d1-2ee19e575e3c"

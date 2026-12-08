@@ -88,6 +88,24 @@ def test_mitigation_saving_moves_with_its_lead_time() -> None:
     assert (top["target"], top["expected_reduction_weeks"]) == ("sup_taiwan_packaging", 11.0)
 
 
+def test_no_ready_alternate_fixture_is_a_paired_qualification_comparison() -> None:
+    scenario = load_document("scenarios/taiwan_substrate_no_ready_alternate.yaml")
+    baseline = _scenario()
+    varied = {"name", "scenario_id", "references", "mitigation_assumptions"}
+    assert {k: v for k, v in scenario.items() if k not in varied} == {
+        k: v for k, v in baseline.items() if k not in varied
+    }
+    assert scenario["mitigation_assumptions"] == {
+        **baseline["mitigation_assumptions"],
+        "dual_source_qualification_weeks": scenario["horizon_weeks"],
+    }
+    run = run_simulation(_graph(), scenario, trial_count=1000, seed=42)
+    queue = _queue(run)
+    assert queue[0][:2] == ("buffer", BOM)
+    assert round(queue[0][2], 1) == 3.8
+    assert all(saving == 0 for kind, _, saving in queue if kind == "dual_source")
+
+
 def test_savings_are_paired_on_the_same_shock_draws() -> None:
     graph = _graph()
     scenario = _scenario()

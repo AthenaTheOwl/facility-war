@@ -17,6 +17,7 @@ DEFAULT_GRAPH = ROOT / "graphs" / "h100_bom.yaml"
 DEFAULT_SCENARIO = ROOT / "scenarios" / "taiwan_substrate_90d.yaml"
 DEFAULT_SCENARIOS = (
     ROOT / "scenarios" / "taiwan_substrate_90d.yaml",
+    ROOT / "scenarios" / "taiwan_substrate_no_ready_alternate.yaml",
     ROOT / "scenarios" / "suez_closure_30d.yaml",
     ROOT / "scenarios" / "az_drought_1in50.yaml",
 )
