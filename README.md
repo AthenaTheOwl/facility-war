@@ -8,8 +8,8 @@ playthrough and tells you which one move buys the most weeks back.
 ## What it does
 
 A supply shock doesn't stop at the component it hits. It walks. A substrate plant
-goes offline and the outage propagates up the dependency tree — substrate to
-package to accelerator — until it lands on the thing you actually ship. facility-war
+goes offline and the outage propagates up the dependency tree: substrate to
+package to accelerator, until it lands on the thing you actually ship. facility-war
 loads a supplier graph and a scenario, walks the tiered dependencies up to tier 4,
 applies the substitution edges that route around the damage, and runs a thousand
 Monte Carlo trials to get a distribution over outage weeks per BOM item. Each
@@ -102,7 +102,7 @@ python -m facility_war show --run runs/no-ready-alternate/run.json
 
 `streamlit_app.py` wraps the same result the `show` verb prints: the ranked bom
 items, the mitigation queue, and the headline fix. it reads the committed
-`reports/2026-Q3-h100-substrate-shock/run.json` directly — no network, no secrets.
+`reports/2026-Q3-h100-substrate-shock/run.json` directly, no network, no secrets.
 
 run it locally:
 
@@ -121,10 +121,10 @@ branch `main`, main file `streamlit_app.py`.
 facility-war is the war-game over the supply graph the rest of the portfolio
 already maps:
 
-- [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map) —
+- [chip-supply-chain-map](https://github.com/AthenaTheOwl/chip-supply-chain-map):
   the graph schema here is a derivative of it; this repo shocks the map that one
   draws.
-- [semiconductor-e2e-manufacturing-optimization](https://github.com/AthenaTheOwl/semiconductor-e2e-manufacturing-optimization) —
+- [semiconductor-e2e-manufacturing-optimization](https://github.com/AthenaTheOwl/semiconductor-e2e-manufacturing-optimization):
   the optimization side of the same silicon supply curve.
 
 ## run
@@ -170,7 +170,7 @@ under `scenarios/covid_2020_supply_shock.yaml` against ten cited real outcomes
 of the 2020 covid supply shock (`eval/covid_2020_outcomes.yaml`). the committed
 brier is 0.098 against a 0.25 ceiling. the gate fails when the result file is
 absent, when it disagrees with a fresh recompute, or when the score is over the
-ceiling — there is no hardcoded fallback.
+ceiling. There is no hardcoded fallback.
 
 ## package
 

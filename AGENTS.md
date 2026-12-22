@@ -1,4 +1,4 @@
-# AGENTS.md — facility-war
+# AGENTS.md: facility-war
 
 Operating contract for AI agents (Claude, Codex, Cursor). Same
 conventions as the rest of the AthenaTheOwl portfolio. An agent
@@ -52,7 +52,7 @@ probability under the COVID-2020 scenario against cited real outcomes
 (`eval/covid_2020_outcomes.yaml`) with a Brier score. It fails when the
 result file is missing, when the committed score disagrees with a fresh
 recompute from the fixtures, or when the score exceeds the ceiling. No
-hardcoded fallback — the gate can actually fail.
+hardcoded fallback, the gate can actually fail.
 
 ## Out of scope
 
