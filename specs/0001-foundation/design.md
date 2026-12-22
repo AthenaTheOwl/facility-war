@@ -1,4 +1,4 @@
-# Spec 0001 — Foundation design
+# Spec 0001: Foundation design
 
 ## Shape
 
@@ -11,15 +11,15 @@ shocks.
 
 ### Graph layer (`src/facility_war/graph/`)
 
-- `loader.py` — reads a JSON or YAML supply graph from disk; validates
+- `loader.py`: reads a JSON or YAML supply graph from disk; validates
   against `schemas/supply_graph.schema.json`; returns an in-memory
   `SupplyGraph` object (nodes, edges, indices by tier and geography).
-- `schema.py` — Python dataclasses for `Supplier`, `Component`,
+- `schema.py`: Python dataclasses for `Supplier`, `Component`,
   `BomItem`, `Geography`, and the four edge types.
 
 ### Scenario layer (`src/facility_war/scenarios/`)
 
-- `base.py` — `Scenario` dataclass loaded from YAML; defines
+- `base.py`: `Scenario` dataclass loaded from YAML; defines
   `geographies_affected()`, `components_affected()`,
   `severity_at_week(w, rng)`.
 - One concrete scenario module per shock class. Each is a thin layer
@@ -27,11 +27,11 @@ shocks.
 
 ### Simulator (`src/facility_war/sim/`)
 
-- `propagation.py` — given a graph and a per-supplier degradation
+- `propagation.py`: given a graph and a per-supplier degradation
   state at week `w`, compute the resulting per-BOM-item status by
   walking `depends_on` and `supplies` edges up to tier 4. Substitution
   edges short-circuit if the substitute is healthy.
-- `monte_carlo.py` — runs N trials. Each trial seeds a per-supplier
+- `monte_carlo.py`: runs N trials. Each trial seeds a per-supplier
   random latent, evolves the scenario week by week, calls the
   propagator, records the per-BOM-item status. Aggregates into a
   distribution.
@@ -41,7 +41,7 @@ from `(run.seed, trial_index)`.
 
 ### Mitigations (`src/facility_war/mitigations/`)
 
-- `suggester.py` — given a sim run, enumerate candidate mitigations
+- `suggester.py`: given a sim run, enumerate candidate mitigations
   (dual-source on the highest-leverage supplier, buffer-stock at the
   highest-leverage BOM item, redesign-out the highest-leverage
   component). Re-simulate. Rank by reduction in expected outage
@@ -57,10 +57,10 @@ Reads a sim_run record, emits:
 
 ### Backtest (`eval/`)
 
-- `backtest_2020_covid.py` — replay COVID-2020 China-Hubei shutdown
+- `backtest_2020_covid.py`: replay COVID-2020 China-Hubei shutdown
   against a checked-in 2020 supply-graph snapshot; compare predicted
   vs actual BOM-item outage weeks; compute Brier.
-- `calibration_brier.py` — gate script. Reads backtest outputs,
+- `calibration_brier.py`: gate script. Reads backtest outputs,
   asserts Brier under threshold.
 
 ## Data model

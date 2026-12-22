@@ -23,12 +23,12 @@ falsifiable binary outcomes of the 2020 covid supply shock in
 `eval/covid_2020_outcomes.yaml`. the committed brier score is 0.098 (below
 the 0.25 uninformative baseline). `eval/calibration_brier.py` fails when the
 result file is missing, when the committed score does not match a fresh
-recompute, or when the score exceeds the ceiling — it no longer falls back to
+recompute, or when the score exceeds the ceiling. It no longer falls back to
 a hardcoded number, so the gate can actually fail.
 
 the honest scale-down: the fixture graph is a synthetic h100 bom that
 postdates 2020, so its nodes stand in for real 2020-era supply categories, and
-it has no china-manufacturing node — so the early-2020 china assembly shutdown
+it has no china-manufacturing node, so the early-2020 china assembly shutdown
 is the model's single largest miss (pcie board: predicted 0.28, actual 1).
 
 ## Next feature queue

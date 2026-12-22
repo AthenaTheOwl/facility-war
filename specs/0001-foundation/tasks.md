@@ -1,8 +1,8 @@
-# Spec 0001 — Foundation tasks
+# Spec 0001: Foundation tasks
 
 Ordered task list for the first 2-3 PRs after the scaffold.
 
-## PR 1 — package skeleton plus graph schema
+## PR 1: package skeleton plus graph schema
 
 - [ ] Add `pyproject.toml` declaring `facility-war` and CLI entry.
 - [ ] Add `src/facility_war/__init__.py` with `__version__`.
@@ -15,7 +15,7 @@ Ordered task list for the first 2-3 PRs after the scaffold.
 - [ ] Add `decisions/DEC-FW-001-graph-schema.md` explaining the
       derivation from chip-supply-chain-map.
 
-## PR 2 — scenario schema plus simulator skeleton
+## PR 2: scenario schema plus simulator skeleton
 
 - [ ] Add `schemas/scenario.schema.json` matching R-FW-003.
 - [ ] Add `schemas/sim_run.schema.json` matching R-FW-005.
@@ -29,7 +29,7 @@ Ordered task list for the first 2-3 PRs after the scaffold.
 - [ ] Add `scripts/voice_lint.py`.
 - [ ] Add `scripts/validate_schemas.py`.
 
-## PR 3 — first report plus calibration backtest
+## PR 3: first report plus calibration backtest
 
 - [ ] Add the H100 fixture graph `data/graphs/h100_bom.json`.
 - [ ] Add `src/facility_war/report/render.py`.

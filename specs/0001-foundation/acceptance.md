@@ -1,4 +1,4 @@
-# Spec 0001 — Foundation acceptance
+# Spec 0001: Foundation acceptance
 
 ## What "v0 done" means
 
